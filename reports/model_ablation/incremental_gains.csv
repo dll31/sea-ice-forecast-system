@@ -1,0 +1,7 @@
+step,before,after,rows,mean_dmae,mean_drmse,mean_diou15,mae_wins,rmse_wins,iou_wins
+adapter -> current mean ensemble,adapter,current_mean_ensemble,238,-0.17691971674686727,-0.11924022085526413,0.012450261863242714,138,124,170
+current mean -> 0.65/0.35 edge hybrid,current_mean_ensemble,hybrid_current065_edge035,238,-0.023094402641809283,-0.21751489358789775,1.4758088671217763e-05,139,194,120
+0.65/0.35 hybrid -> +1 ConvGRU selector,hybrid_current065_edge035,hybrid065_h1_convgru,238,-0.0037803164049356806,-0.013943371652555069,0.00044138428541053913,18,21,26
+0.65/0.35 hybrid -> +1 ConvLSTM selector,hybrid_current065_edge035,hybrid065_h1_convlstm,238,0.0100727131386765,0.008002199044748503,0.00021111731909537448,13,16,23
+pure ConvGRU -> selected hybrid,horizon_conv_gru,hybrid065_h1_convgru,238,-0.315151924846553,-0.6887748481846658,0.015282923762654931,120,126,141
+pure ConvLSTM -> selected hybrid,horizon_conv_lstm,hybrid065_h1_convlstm,238,-0.4274426267928436,-1.0559192665484771,0.012768550122582194,125,135,139

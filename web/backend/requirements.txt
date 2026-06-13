@@ -1,0 +1,16 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+pydantic>=2.10,<3.0
+httpx>=0.28,<1.0
+
+# Runtime dependencies for the operational refresh/inference pipeline.
+numpy>=2.0,<3.0
+pandas>=2.2,<3.0
+scipy>=1.14,<2.0
+xarray>=2025.1,<2027.0
+zarr>=3.0,<4.0
+netCDF4>=1.7,<2.0
+matplotlib>=3.9,<4.0
+cfgrib>=0.9.15,<1.0
+eccodes>=2.44,<3.0
+ecmwflibs>=0.6,<1.0

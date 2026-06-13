@@ -1,0 +1,66 @@
+{
+  "task": "Barents-Kara sea ice concentration forecast",
+  "target": "OSI SAF SIC, 0..100 percent",
+  "forecast_horizons": "+1..+7 days",
+  "final_algorithm": {
+    "name": "Horizon-dependent ensemble",
+    "horizon_plus_1": "ConvGRU Model",
+    "horizons_plus_2_to_plus_7": "Weighted Hybrid Model",
+    "weighted_hybrid": "0.65 * Spatial Ensemble + 0.35 * Edge-Aware Ensemble",
+    "spatial_ensemble": [
+      "Dilated CNN Model",
+      "U-Net Model"
+    ],
+    "edge_aware_ensemble": [
+      "Edge-Aware Dilated CNN Model",
+      "Edge-Aware U-Net Model"
+    ]
+  },
+  "components": [
+    {
+      "component": "ConvGRU Model",
+      "file": "convgru_plus1.pt",
+      "horizons": "+1 day",
+      "input": "Three-day SIC history and GFS U10/V10/T2M forecast fields.",
+      "role": "Short-range temporal refinement for the nearest forecast horizon.",
+      "size_bytes": 418897,
+      "sha256": "82302cd5ce5b1c81371cb89c4267539308f34892e093e28d1d47764e6053a2ce"
+    },
+    {
+      "component": "Dilated CNN Model",
+      "file": "dilated_cnn.pt",
+      "horizons": "+2..+7 days",
+      "input": "Three-day SIC history and GFS U10/V10/T2M forecast fields.",
+      "role": "Spatial convolutional component of the Spatial Ensemble.",
+      "size_bytes": 631281,
+      "sha256": "ebc73f94bc1a2c53e3e17f0f6c7927373be227b0465b77df58c915c5a5993edd"
+    },
+    {
+      "component": "U-Net Model",
+      "file": "unet.pt",
+      "horizons": "+2..+7 days",
+      "input": "Three-day SIC history and GFS U10/V10/T2M forecast fields.",
+      "role": "Encoder-decoder spatial component of the Spatial Ensemble.",
+      "size_bytes": 4380567,
+      "sha256": "60ff41145383f33f7274ede31da13508191b7042a6971c298878be13856a3803"
+    },
+    {
+      "component": "Edge-Aware Dilated CNN Model",
+      "file": "edge_aware_dilated_cnn.pt",
+      "horizons": "+2..+7 days",
+      "input": "Three-day SIC history and GFS U10/V10/T2M forecast fields.",
+      "role": "Ice-edge weighted spatial component of the Edge-Aware Ensemble.",
+      "size_bytes": 631473,
+      "sha256": "667c48686342824b002a7948c2c1dd1545897d5dbe4d46e7e3a04e260705b5bf"
+    },
+    {
+      "component": "Edge-Aware U-Net Model",
+      "file": "edge_aware_unet.pt",
+      "horizons": "+2..+7 days",
+      "input": "Three-day SIC history and GFS U10/V10/T2M forecast fields.",
+      "role": "Ice-edge weighted U-Net component of the Edge-Aware Ensemble.",
+      "size_bytes": 4380759,
+      "sha256": "7e3abba3fd9a3ad70924f11363ab18b8ba95edce1fa5ddf20e3e06812d955754"
+    }
+  ]
+}

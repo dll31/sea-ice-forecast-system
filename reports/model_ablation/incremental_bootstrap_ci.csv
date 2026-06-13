@@ -1,0 +1,19 @@
+step,before,after,metric,mean_delta,ci_low,ci_high
+adapter -> current mean ensemble,adapter,current_mean_ensemble,mae,-0.17649178206920624,-0.3698089122772217,0.02049633115530014
+adapter -> current mean ensemble,adapter,current_mean_ensemble,rmse,-0.11749238520860672,-0.4605218768119812,0.2534871995449066
+adapter -> current mean ensemble,adapter,current_mean_ensemble,iou15,0.012484531849622726,0.007561156060546637,0.017103057354688644
+current mean -> 0.65/0.35 edge hybrid,current_mean_ensemble,hybrid_current065_edge035,mae,-0.023890385404229164,-0.06678637117147446,0.012390290386974812
+current mean -> 0.65/0.35 edge hybrid,current_mean_ensemble,hybrid_current065_edge035,rmse,-0.21833588182926178,-0.3082992434501648,-0.13619045913219452
+current mean -> 0.65/0.35 edge hybrid,current_mean_ensemble,hybrid_current065_edge035,iou15,2.5692193958093412e-05,-0.0005624230252578855,0.0006051167729310691
+0.65/0.35 hybrid -> +1 ConvGRU selector,hybrid_current065_edge035,hybrid065_h1_convgru,mae,-0.0036577291321009398,-0.017650233581662178,0.009685808792710304
+0.65/0.35 hybrid -> +1 ConvGRU selector,hybrid_current065_edge035,hybrid065_h1_convgru,rmse,-0.013933301903307438,-0.041482530534267426,0.013489522971212864
+0.65/0.35 hybrid -> +1 ConvGRU selector,hybrid_current065_edge035,hybrid065_h1_convgru,iou15,0.00044121468090452254,0.00026183470617979765,0.0006153863505460322
+0.65/0.35 hybrid -> +1 ConvLSTM selector,hybrid_current065_edge035,hybrid065_h1_convlstm,mae,0.01011931523680687,-0.006626332178711891,0.026857387274503708
+0.65/0.35 hybrid -> +1 ConvLSTM selector,hybrid_current065_edge035,hybrid065_h1_convlstm,rmse,0.00795346312224865,-0.026204409077763557,0.0400121845304966
+0.65/0.35 hybrid -> +1 ConvLSTM selector,hybrid_current065_edge035,hybrid065_h1_convlstm,iou15,0.00021050975192338228,-3.139295586152002e-05,0.0004476409521885216
+pure ConvGRU -> selected hybrid,horizon_conv_gru,hybrid065_h1_convgru,mae,-0.3154752850532532,-0.5875158905982971,-0.05625930055975914
+pure ConvGRU -> selected hybrid,horizon_conv_gru,hybrid065_h1_convgru,rmse,-0.691964864730835,-1.1950767040252686,-0.17407992482185364
+pure ConvGRU -> selected hybrid,horizon_conv_gru,hybrid065_h1_convgru,iou15,0.015295032411813736,0.009168634191155434,0.0214616097509861
+pure ConvLSTM -> selected hybrid,horizon_conv_lstm,hybrid065_h1_convlstm,mae,-0.43004322052001953,-0.7178103923797607,-0.11470520496368408
+pure ConvLSTM -> selected hybrid,horizon_conv_lstm,hybrid065_h1_convlstm,rmse,-1.0569907426834106,-1.6218658685684204,-0.4841223359107971
+pure ConvLSTM -> selected hybrid,horizon_conv_lstm,hybrid065_h1_convlstm,iou15,0.012792816385626793,0.0074196248315274715,0.018015282228589058
